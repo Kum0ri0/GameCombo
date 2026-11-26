@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+/* ─── Charte GameCombo ───────────────────────────────────────
+   Fond abysse #020F0F, reflets BlueViolet, survol Cyan.        */
+@theme {
+  --color-abyss: #020f0f;      /* fond */
+  --color-hull: #061b1c;       /* surfaces (cartes, header) */
+  --color-edge: #143a3b;       /* bordures */
+  --color-violet: #8a2be2;     /* BlueViolet : reflets, accents */
+  --color-lilac: #b98af0;      /* BlueViolet éclairci pour du texte lisible */
+  --color-cyan: #00ffff;       /* survol, focus */
+  --color-ink: #e4f1f1;        /* texte principal */
+  --color-mist: #8eaaaa;       /* texte secondaire */
+
+  --font-display: 'Chakra Petch', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-abyss);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+    /* Reflets BlueViolet fixes derrière tout le site */
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(138 43 226 / 0.22), transparent 70%),
+      radial-gradient(40rem 26rem at -10% 40%, rgb(138 43 226 / 0.12), transparent 70%),
+      var(--color-abyss);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: rgb(138 43 226 / 0.5); }
+}
+
+@layer components {
+  /* Icônes : passent en Cyan au survol (demande de la charte) */
+  .icon-btn {
+    @apply inline-grid place-items-center rounded-lg p-2 text-mist transition-colors duration-150;
+  }
+  .icon-btn:hover, .icon-btn:focus-visible { color: var(--color-cyan); }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-display text-sm font-semibold transition;
+  }
+  .btn-primary {
+    @apply bg-violet text-white;
+    box-shadow: 0 0 0 1px rgb(185 138 240 / 0.4), 0 8px 30px -10px rgb(138 43 226 / 0.8);
+  }
+  .btn-primary:hover { background: var(--color-cyan); color: var(--color-abyss); box-shadow: 0 8px 30px -10px rgb(0 255 255 / 0.6); }
+  .btn-ghost { @apply border border-edge text-ink; }
+  .btn-ghost:hover { border-color: var(--color-cyan); color: var(--color-cyan); }
+  .btn:disabled { @apply cursor-not-allowed opacity-50; }
+
+  .field {
+    @apply w-full rounded-lg border border-edge bg-abyss/70 px-3.5 py-2.5 text-ink placeholder:text-mist/70 transition;
+  }
+  .field:focus { outline: none; border-color: var(--color-cyan); box-shadow: 0 0 0 3px rgb(0 255 255 / 0.15); }
+
+  .section-title { @apply font-display text-2xl font-semibold text-ink sm:text-3xl; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
